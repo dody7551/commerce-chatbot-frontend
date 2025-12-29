@@ -1,0 +1,53 @@
+<div class="sales-container">
+    <div class="header">
+        <h2>Historique des Ventes</h2>
+        <button class="btn-primary" (click)="isFormVisible = !isFormVisible">
+            {{ isFormVisible ? 'Annuler' : 'Nouvelle Vente' }}
+        </button>
+    </div>
+
+    <div class="sales-form" *ngIf="isFormVisible">
+        <h3>Enregistrer une Vente</h3>
+        <form (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label>Produit</label>
+                <select [(ngModel)]="newVente.produitId" name="produitId" required>
+                    <option [ngValue]="0" disabled>Choisir un produit</option>
+                    <option *ngFor="let p of produits" [value]="p.id">
+                        {{ p.nom }} - {{ p.prix }} DH (Stock: {{ p.stock }})
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Quantité</label>
+                <input type="number" [(ngModel)]="newVente.quantite" name="quantite" min="1" required>
+            </div>
+            <button type="submit" class="btn-submit" [disabled]="!newVente.produitId">Confirmer</button>
+        </form>
+    </div>
+
+    <div class="sales-table-container">
+        <table class="sales-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Produit</th>
+                    <th>Quantité</th>
+                    <th>Prix Unitaire</th>
+                    <th>Prix Total</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let v of ventes">
+                    <td>#{{ v.id }}</td>
+                    <td>{{ v.produitNom || 'Produit #' + v.produitId }}</td>
+                    <td>{{ v.quantite }}</td>
+                    <td>{{ v.prixUnitaire }} DH</td>
+                    <td>{{ v.prixTotal }} DH</td>
+                    <td>{{ v.dateVente | date:'medium' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

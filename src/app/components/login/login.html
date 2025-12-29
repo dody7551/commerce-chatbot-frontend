@@ -1,0 +1,64 @@
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h2>{{ isLoginMode ? 'Connexion' : 'Inscription' }}</h2>
+            <p>{{ isLoginMode ? 'Bienvenue! Connectez-vous pour continuer.' : 'Créez votre compte.' }}</p>
+        </div>
+
+        <div class="alert alert-error" *ngIf="errorMessage">
+            {{ errorMessage }}
+        </div>
+
+        <div class="alert alert-success" *ngIf="successMessage">
+            {{ successMessage }}
+        </div>
+
+        <!-- Login Form -->
+        <form *ngIf="isLoginMode" (ngSubmit)="onLogin()">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" id="username" [(ngModel)]="loginData.username" name="username" required
+                    placeholder="Entrez votre nom d'utilisateur">
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" [(ngModel)]="loginData.password" name="password" required
+                    placeholder="Entrez votre mot de passe">
+            </div>
+            <button type="submit" class="btn-primary" [disabled]="isLoading">
+                {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+            </button>
+        </form>
+
+        <!-- Register Form -->
+        <form *ngIf="!isLoginMode" (ngSubmit)="onRegister()">
+            <div class="form-group">
+                <label for="name">Nom d'utilisateur</label>
+                <input type="text" id="name" [(ngModel)]="registerData.name" name="name" required
+                    placeholder="Choisissez un nom d'utilisateur">
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" [(ngModel)]="registerData.email" name="email" required
+                    placeholder="Entrez votre email">
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Mot de passe</label>
+                <input type="password" id="regPassword" [(ngModel)]="registerData.password" name="password" required
+                    placeholder="Choisissez un mot de passe">
+            </div>
+            <button type="submit" class="btn-primary" [disabled]="isLoading">
+                {{ isLoading ? 'Inscription...' : 'S\'inscrire' }}
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <p *ngIf="isLoginMode">
+                Pas encore de compte? <a (click)="toggleMode()">Inscrivez-vous</a>
+            </p>
+            <p *ngIf="!isLoginMode">
+                Déjà un compte? <a (click)="toggleMode()">Connectez-vous</a>
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="dashboard-page">
+    <h1 class="page-title">Tableau de Bord</h1>
+
+    <div class="stats-grid" *ngIf="stats">
+        <div class="stat-card">
+            <div class="stat-label">Chiffre d'Affaires</div>
+            <div class="stat-value accent-green">{{ stats.chiffreAffairesTotal | number:'1.0-0' }} DH</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Ventes Totales</div>
+            <div class="stat-value accent-green">{{ stats.nombreVentes }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Produits</div>
+            <div class="stat-value accent-green">{{ stats.nombreProduits }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Panier Moyen</div>
+            <div class="stat-value accent-green">{{ stats.panierMoyen | number:'1.0-0' }} DH</div>
+        </div>
+    </div>
+
+    <div class="top-produits-section" *ngIf="topProduits.length > 0">
+        <h2 class="section-title">Top 5 Produits</h2>
+        <table class="top-produits-table">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Quantité</th>
+                    <th>Revenu</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let p of topProduits; let i = index">
+                    <td class="product-name">{{ p.nom }}</td>
+                    <td>{{ p.quantiteVendue }}</td>
+                    <td class="revenu">{{ p.chiffreAffaires | number:'1.0-0' }} DH</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="empty-state" *ngIf="!isLoading && topProduits.length === 0">
+        <p>Aucune vente enregistrée. Les statistiques apparaîtront après vos premières ventes.</p>
+    </div>
+
+    <div class="loading-overlay" *ngIf="isLoading">
+        <div class="spinner"></div>
+        Chargement...
+    </div>
+</div>
